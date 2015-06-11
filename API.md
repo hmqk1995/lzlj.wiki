@@ -3,18 +3,49 @@
 初始化：
 
 ```js
+// 若不是已由Share，初始化
 var share = new Share();
+
+// 若有已经存在Share，则
+var share = new Share("556ff581e4b008cbbbd972f3"); // 插入objectId
 ```
 
 数据结构：
 ```js
 {
   "objectId" : "556ff581e4b008cbbbd972f3", //String, 分享ID
-  "helper"   : 2, //Integer, 剩余需要帮助的人数
+  "helper"   : 0, //Integer, 已帮助人数
   "host"     : 0, //Integer, 0 为酒仙网，1 为三人醉
   "ticketId" : "" //String, 获得优惠券的ObjectId，可能为空
 }
 ```
 
-- [ ] 新建分享: `Share()` -> `JSON: {objectId: {{String}}, helper: {{Integer}} }`
-- [ ] 该分享信息：`.info` -> `JSON: {objectId: {{String}}, helper: {{Integer}} }`
+- [ ] 新建分享: `.create({host: 0})`, 无返回值，对象数值自动更新
+- [ ] 帮助： `.help()` -> true，若不为true，则未成功操作
+- [ ] 剩余帮助的人：`.left()` -> Integer，返回剩余的人数
+- [ ] 是否已绑定优惠券： `hasTicket()` -> Boolean
+- [ ] 获取优惠券： `.getTicket()` -> `{"objectId":"优惠券ObjectId", "data": "优惠代码", "type":0, "used":true}`，同时更新分享自身的`ticketId`
+
+## 优惠券
+
+初始化：
+
+```js
+// 若不是已由Share，初始化
+var ticket = new Ticket();
+
+// 若有已经存在Share，则
+var ticket = new Ticket("556ff581e4b008cbbbd972f3"); // 插入objectId
+```
+
+数据结构：
+```js
+{
+  "objectId" : "优惠券ObjectId",
+  "data"     : "优惠代码",
+  "type"     : 0, // 哪种类型的优惠券
+  "used"     : false // 是否已经用过
+}
+```
+
+- [ ] 使用: `.use("分享Object"`, 无返回值，对象数值自动更新
