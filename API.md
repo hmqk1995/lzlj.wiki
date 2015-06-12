@@ -55,3 +55,8 @@ var ticket = new Ticket("556ff581e4b008cbbbd972f3"); // 插入objectId
 函数：`App.analyse(platform, pageName)`
 
 如，微信上打开首页，使用 `App.analyse("wechat", "index")`
+
+数据规范：
+
+platform: `wechat`, `weibo`
+pageName: `index`, `game`, `help`, `ticket`
