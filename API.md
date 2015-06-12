@@ -22,7 +22,6 @@ var share = new Share("556ff581e4b008cbbbd972f3"); // 插入objectId
 
 - [x] 新建分享: `.create({"host": 0})`, 无返回值，对象数值自动更新
 - [x] 帮助： `.help()` -> true，若不为true，则未成功操作
-- [x] 剩余帮助的人：`.left()` -> Integer，返回剩余的人数
 - [x] 是否已绑定优惠券： `hasTicket()` -> Boolean
 - [ ] 获取优惠券： `.getTicket()` -> `{"objectId":"优惠券ObjectId", "data": "优惠代码", "type":0, "used":true}`，同时更新分享自身的`ticketId`
 
@@ -49,3 +48,9 @@ var ticket = new Ticket("556ff581e4b008cbbbd972f3"); // 插入objectId
 ```
 
 - [ ] 使用: `.use("分享Object"`, 无返回值，对象数值自动更新
+
+## 统计
+
+函数：`App.analyse(platform, pageName)`
+
+如，微信上打开首页，使用 `App.analyse("wechat", "index")`
