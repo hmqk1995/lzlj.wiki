@@ -22,7 +22,8 @@ var share = new Share("556ff581e4b008cbbbd972f3"); // 插入objectId
 
 - [x] 新建分享: `.create({"host": 0})`, 无返回值，对象数值自动更新
 - [x] 帮助： `.help()` -> true，若不为true，则未成功操作
-- [x] 是否已绑定优惠券： `hasTicket()` -> Boolean
+- [x] 是否已绑定优惠券： `.hasTicket()` -> Boolean
+- [x] 是否已经完成帮助指标： `.status()` -> Boolean
 - [ ] 获取优惠券： `.getTicket()` -> `{"objectId":"优惠券ObjectId", "data": "优惠代码", "type":0, "used":true}`，同时更新分享自身的`ticketId`
 
 ## 优惠券
