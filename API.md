@@ -16,7 +16,7 @@ var share = new Share("556ff581e4b008cbbbd972f3"); // 插入objectId
   "objectId" : "556ff581e4b008cbbbd972f3", //String, 分享ID
   "helper"   : 0, //Integer, 已帮助人数
   "host"     : 0, //Integer, 0 为酒仙网，1 为三人醉
-  "ticketId" : "" //String, 获得优惠券的ObjectId，可能为空
+  "ticketType" : 0 //Ingeter, 获得优惠券的Type，默认是undefined
 }
 ```
 
@@ -24,31 +24,29 @@ var share = new Share("556ff581e4b008cbbbd972f3"); // 插入objectId
 - [x] 帮助： `.help()` -> true，若不为true，则未成功操作
 - [x] 是否已绑定优惠券： `.hasTicket()` -> Boolean
 - [x] 是否已经完成帮助指标： `.status()` -> Boolean
-- [ ] 获取优惠券： `.getTicket()` -> `{"objectId":"优惠券ObjectId", "data": "优惠代码", "type":0, "used":true}`，同时更新分享自身的`ticketId`
+- [x] 获取优惠券： `.getTicket(domain)` -> `{"objectId":"优惠券ObjectId", " url": "优惠代码", "type":0, "times":9999999}`，同时更新分享自身的`ticketType`
 
 ## 优惠券
 
 初始化：
 
 ```js
-// 若不是已由Share，初始化
-var ticket = new Ticket();
-
-// 若有已经存在Share，则
-var ticket = new Ticket("556ff581e4b008cbbbd972f3"); // 插入objectId
+// domain 为当前服务对象， 可使用 `jxw` 或 `srx`
+var ticket = new Ticket("domain");
 ```
 
 数据结构：
 ```js
 {
   "objectId" : "优惠券ObjectId",
-  "data"     : "优惠代码",
+  "url"      : "对应链接",
   "type"     : 0, // 哪种类型的优惠券
-  "used"     : false // 是否已经用过
+  "times"    : 9999 // 还剩多少
 }
 ```
 
-- [ ] 使用: `.use("分享Object"`, 无返回值，对象数值自动更新
+- [x] 使用: `.getByType(type)` -> `{"objectId":"优惠券ObjectId", " url": "优惠代码", "type":0, "times":9999999}`，获得票的地址
+- [x] 使用: `.use("分享Object"`, 无返回值，对象数值自动更新
 
 ## 统计
 
