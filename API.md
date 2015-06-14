@@ -60,3 +60,13 @@ var ticket = new Ticket("556ff581e4b008cbbbd972f3"); // 插入objectId
 
 platform: `wechat`, `weibo`
 pageName: `index`, `game`, `help`, `ticket`
+
+## Cookie
+
+读取所有： `Cookie.info()`
+
+设置：`Cookie.set('target','value')`
+
+读取单个： `Cookie.get('target')`
+
+删除： `Cookie.delete('target')`
